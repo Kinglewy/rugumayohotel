@@ -520,3 +520,4 @@ dialog[open]{animation:pop .35s var(--ease)}
   .sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:var(--r) var(--r) 0 0;max-height:92svh}
   .sheet form{padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
 }
+.copy .credit{color:#fff;font-weight:600;border-bottom:1px solid var(--gold);transition:color .2s}.copy .credit:hover{color:var(--gold-l)}
