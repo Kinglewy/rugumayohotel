@@ -12,6 +12,7 @@ It is a plain HTML/CSS/JavaScript site with no build step, so any static host ca
 | `index.html` | Home: hero with a quick availability search, highlights, rooms preview, dining and events, video tour and gallery preview |
 | `rooms.html` | Rooms: Standard, Deluxe and Executive rooms with a photo switcher, what's in every room, and room questions |
 | `dining-events.html` | Dining & Events: restaurant, bar, events hall and how event planning works |
+| `menu.html` | Menu: meals and drinks by category, with a Meals/Drinks switch, search, and an order list guests can send to the restaurant on WhatsApp |
 | `gallery.html` | Gallery: every photo with category filters, a full-screen viewer and the video tour |
 | `contact.html` | Reservations & Contact: the reservation form, contact details, map and questions |
 
@@ -41,6 +42,7 @@ To send requests to a different address, change `HOTEL_EMAIL` at the top of `js/
 ## Editing content
 
 * **Rooms, highlights, amenities and gallery photos:** edit the lists under "Settings" at the top of `js/main.js`.
+* **Menu (meals, drinks and prices):** edit the `MENU` list in `js/main.js`. Each item is `[name, description, tags, price]`. Add a price such as `'UGX 15,000'` and it appears next to the dish automatically.
 * **Text on the pages:** edit the matching `.html` file.
 * **Phone numbers:** search for `0750 808535` and `256750808535` across the files.
 * **Colours:** edit the `--red`, `--ink`, `--gold` and related values at the top of `css/styles.css`.
@@ -49,6 +51,7 @@ Still placeholders that need the hotel's real details:
 
 * Room names, descriptions and labels ("Great value", "Most popular", "Our finest")
 * Room prices (currently "Rates on request")
+* The menu: the meals and drinks are typical Ugandan and continental items, so replace them with the restaurant's real menu and prices
 
 ## Publish with GitHub Pages
 

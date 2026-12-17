@@ -324,6 +324,194 @@
     $('#success-new').addEventListener('click', () => { success.classList.remove('show'); form.reset(); pairDates(fIn, fOut, refresh); refresh(); $('#f-name').focus(); });
   }
 
+  /* ================= Menu (edit items and prices here) =================
+     Each item: [name, description, tags, price]. Tags: 'veg', 'local'.
+     Price is optional, e.g. 'UGX 15,000'. Leave it '' to hide it. */
+  const MENU = {
+    meals: [
+      { cat: 'Breakfast', icon: 'sun', note: 'Served every morning', items: [
+        ['Full breakfast', 'Eggs your way, sausages, toast, baked beans, fruit and tea or coffee', [], ''],
+        ['Spanish omelette', 'Fluffy eggs with onions, tomatoes and green pepper, served with toast', ['veg'], ''],
+        ['Rolex', 'Fresh chapati rolled with a vegetable omelette', ['local', 'veg'], ''],
+        ['Katogo', 'Matooke cooked with beans or offals, a hearty Ugandan breakfast', ['local'], ''],
+        ['Pancakes', 'Golden pancakes with honey and fresh fruit', ['veg'], ''],
+        ['Fruit platter', 'Seasonal fruit: pineapple, watermelon, pawpaw and banana', ['veg'], '']
+      ] },
+      { cat: 'Local favourites', icon: 'pot', note: 'Home-style Ugandan cooking', items: [
+        ['Luwombo', 'Chicken or beef slow-steamed in banana leaves with groundnut sauce', ['local'], ''],
+        ['Matooke & groundnut sauce', 'Steamed, mashed matooke with rich peanut sauce', ['local', 'veg'], ''],
+        ['Chicken stew', 'Tender chicken in tomato and onion stew with rice, posho or matooke', ['local'], ''],
+        ['Beef stew', 'Slow-cooked beef with your choice of rice, posho, matooke or chapati', ['local'], ''],
+        ['Whole tilapia', 'Fried or stewed tilapia served with chips, rice or matooke', ['local'], ''],
+        ['Goat stew', 'Goat meat stewed with spices, served with your choice of starch', ['local'], ''],
+        ['Pilau', 'Spiced rice cooked with beef and a side of kachumbari salad', ['local'], ''],
+        ['Beans & rice', 'Stewed beans with steamed rice and greens', ['local', 'veg'], '']
+      ] },
+      { cat: 'Continental', icon: 'plate', note: 'Classics from the grill and kitchen', items: [
+        ['Grilled chicken & chips', 'Quarter chicken, grilled and served with chips and salad', [], ''],
+        ['Pepper steak', 'Beef steak with pepper sauce, vegetables and chips or rice', [], ''],
+        ['Fish fillet & chips', 'Crispy fish fillet with chips, salad and lemon', [], ''],
+        ['Spaghetti bolognese', 'Spaghetti in a rich beef and tomato sauce', [], ''],
+        ['Vegetable curry', 'Mixed vegetables in a mild curry sauce with rice or chapati', ['veg'], ''],
+        ['Club sandwich', 'Chicken, egg, tomato and lettuce, served with chips', [], '']
+      ] },
+      { cat: 'Grills & snacks', icon: 'fire', note: 'Great with a cold drink', items: [
+        ['Muchomo', 'Goat or beef skewers, grilled over charcoal', ['local'], ''],
+        ['Chicken wings', 'Spicy or plain, with a dipping sauce', [], ''],
+        ['Samosas', 'Crispy pastries with beef or vegetable filling', [], ''],
+        ['Chips', 'Golden fries, plain or masala', ['veg'], ''],
+        ['Chapati', 'Soft, layered flatbread', ['local', 'veg'], ''],
+        ['Fresh salad', 'Garden vegetables with a light dressing', ['veg'], '']
+      ] },
+      { cat: 'Desserts', icon: 'cake', note: 'Something sweet to finish', items: [
+        ['Fruit salad', 'Freshly cut seasonal fruit', ['veg'], ''],
+        ['Ice cream', 'Vanilla, chocolate or strawberry', ['veg'], ''],
+        ['Banana fritters', 'Warm fried banana with honey', ['veg'], '']
+      ] }
+    ],
+    drinks: [
+      { cat: 'Hot drinks', icon: 'cup', note: 'Freshly made', items: [
+        ['African tea', 'Tea brewed with milk and spices', ['local'], ''],
+        ['Black tea', 'With lemon, ginger or honey on request', [], ''],
+        ['Coffee', 'Black or white', [], ''],
+        ['Hot chocolate', 'Rich and creamy', [], ''],
+        ['Lemon & ginger tea', 'Soothing and fresh', [], '']
+      ] },
+      { cat: 'Juices & soft drinks', icon: 'glass', note: 'Ice cold', items: [
+        ['Fresh passion juice', 'Freshly blended', [], ''],
+        ['Fresh mango juice', 'Freshly blended', [], ''],
+        ['Pineapple juice', 'Freshly blended', [], ''],
+        ['Cocktail juice', 'A fresh mix of seasonal fruit', [], ''],
+        ['Sodas', 'Coca-Cola, Fanta, Sprite, Mirinda and more', [], ''],
+        ['Mineral water', 'Small or large bottle', [], ''],
+        ['Energy drinks', 'Ask for what is in the fridge', [], '']
+      ] },
+      { cat: 'Beers', icon: 'beer', note: 'Local and imported', items: [
+        ['Nile Special', 'Ugandan lager', ['local'], ''],
+        ['Club Pilsener', 'Ugandan pilsner', ['local'], ''],
+        ['Bell Lager', 'Ugandan lager', ['local'], ''],
+        ['Tusker Lite', 'Light lager', [], ''],
+        ['Guinness', 'Stout', [], ''],
+        ['Castle Lite', 'Light lager', [], '']
+      ] },
+      { cat: 'Wines & spirits', icon: 'wine', note: 'By the glass or bottle', items: [
+        ['Red wine', 'Glass or bottle', [], ''],
+        ['White wine', 'Glass or bottle', [], ''],
+        ['Uganda Waragi', 'The famous local gin, neat or with a mixer', ['local'], ''],
+        ['Whisky', 'Ask for our selection', [], ''],
+        ['Vodka', 'With your choice of mixer', [], ''],
+        ['Gin & tonic', 'Classic and refreshing', [], '']
+      ] }
+    ]
+  };
+  const MICONS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    pot: '<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5Zm-2 0h20M9 6c0-1 1-1 1-2m4 2c0-1 1-1 1-2"/>',
+    plate: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M2 4v5a2 2 0 0 0 2 2m0-7v16M22 4c-2 0-3 2-3 5h3v11"/>',
+    fire: '<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-2 4-2 5-1-1-2-2-2-4-3 3-6 6-6 9a7 7 0 0 0 7 7Z"/>',
+    cake: '<path d="M4 21V12h16v9M2 21h20M4 16c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1M12 12V8m0-4v1"/>',
+    cup: '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm13 1h2a2 2 0 0 1 0 4h-2M8 3v3m4-3v3"/>',
+    glass: '<path d="M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1L6 3Zm.6 6h10.8"/><path d="M14 3l2-2"/>',
+    beer: '<path d="M5 7h11v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7Zm11 3h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M5 7a3 3 0 0 1 3-4 3 3 0 0 1 5 0 3 3 0 0 1 3 4M9 11v6m3-6v6"/>',
+    wine: '<path d="M8 2h8l-.5 6a3.5 3.5 0 0 1-7 0L8 2Zm4 9.5V21m-4 0h8"/>'
+  };
+  const menuList = $('#menu-list');
+  if (menuList) {
+    const toggle = $('.toggle'), cats = $('#mcats'), search = $('#msearch');
+    const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
+    let kind = location.hash === '#drinks' ? 'drinks' : 'meals';
+    const order = new Map();
+    try { JSON.parse(sessionStorage.getItem('rh-order') || '[]').forEach(([k, v]) => order.set(k, v)); } catch (_) {}
+    const saveOrder = () => { try { sessionStorage.setItem('rh-order', JSON.stringify([...order])); } catch (_) {} };
+
+    const draw = () => {
+      const q = search.value.trim().toLowerCase();
+      toggle.dataset.kind = kind;
+      $$('[data-kind]', toggle).forEach(b => b.setAttribute('aria-selected', b.dataset.kind === kind));
+      const groups = MENU[kind].map(g => ({ ...g, items: g.items.filter(it => !q || (it[0] + ' ' + it[1] + ' ' + g.cat).toLowerCase().includes(q)) })).filter(g => g.items.length);
+      cats.innerHTML = groups.map((g, i) => `<a href="#${slug(g.cat)}" class="${i ? '' : 'on'}">${esc(g.cat)}</a>`).join('');
+      let n = 0;
+      menuList.innerHTML = groups.length ? groups.map(g => `
+        <section class="mgroup" id="${slug(g.cat)}">
+          <div class="mgroup-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MICONS[g.icon]}</svg></span><div><h2>${esc(g.cat)}</h2><p>${esc(g.note)}</p></div></div>
+          <ul class="mitems">${g.items.map(([name, desc, tags, price]) => {
+            const qn = order.get(name) || 0;
+            return `<li class="mitem" style="--i:${n++}">
+              <div class="mitem-txt"><h3>${esc(name)}${price ? `<span class="dots"></span><span class="price">${esc(price)}</span>` : ''}</h3><p>${esc(desc)}</p>
+              ${tags.length ? `<div class="mtags">${tags.map(t => `<span class="${t}">${t === 'veg' ? 'Vegetarian' : 'Ugandan'}</span>`).join('')}</div>` : ''}</div>
+              <button type="button" class="add${qn ? ' added' : ''}" data-add="${esc(name)}" aria-label="Add ${esc(name)} to my order">${qn ? '×' + qn : '+'}</button>
+            </li>`; }).join('')}</ul>
+        </section>`).join('') : `<p class="mempty">Nothing matches "${esc(search.value)}". Try another word, or ask our staff.</p>`;
+      spyCats();
+    };
+    let catSpy = null;
+    const spyCats = () => {
+      if (catSpy) catSpy.disconnect();
+      catSpy = new IntersectionObserver(es => es.forEach(x => {
+        if (x.isIntersecting) $$('a', cats).forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id));
+      }), { rootMargin: '-30% 0px -60% 0px' });
+      $$('.mgroup', menuList).forEach(s => catSpy.observe(s));
+    };
+    toggle.addEventListener('click', e => {
+      const b = e.target.closest('[data-kind]'); if (!b || b.dataset.kind === kind) return;
+      kind = b.dataset.kind; draw();
+      try { history.replaceState(null, '', kind === 'drinks' ? '#drinks' : '#menu'); } catch (_) {}
+    });
+    search.addEventListener('input', draw);
+    cats.addEventListener('click', e => {
+      const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+      const t = document.getElementById(a.getAttribute('href').slice(1));
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 150, behavior: reduced ? 'auto' : 'smooth' });
+    });
+
+    /* Order tray */
+    const tray = $('#tray'), dlg = $('#order-dlg'), olist = $('#olist');
+    document.body.append(tray); // keep it fixed to the screen, outside the animated <main>
+    const count = () => [...order.values()].reduce((a, b) => a + b, 0);
+    const syncTray = bump => {
+      const c = count();
+      tray.hidden = c === 0;
+      $('#tray-count').textContent = c;
+      $('#tray-label').textContent = c === 1 ? 'View my order (1 item)' : `View my order (${c} items)`;
+      if (bump) { tray.classList.remove('bump'); void tray.offsetWidth; tray.classList.add('bump'); }
+      olist.innerHTML = [...order].map(([k, v]) => `<li><span>${esc(k)}</span><div class="qty"><button type="button" data-dec="${esc(k)}" aria-label="One less ${esc(k)}">−</button><b>${v}</b><button type="button" data-inc="${esc(k)}" aria-label="One more ${esc(k)}">+</button></div></li>`).join('');
+      saveOrder();
+    };
+    const change = (name, d) => {
+      const v = (order.get(name) || 0) + d;
+      if (v > 0) order.set(name, v); else order.delete(name);
+      $$('[data-add]', menuList).forEach(b => { if (b.dataset.add === name) { b.classList.toggle('added', v > 0); b.textContent = v > 0 ? '×' + v : '+'; } });
+      syncTray(true);
+      if (!order.size) closeDlg(dlg);
+    };
+    menuList.addEventListener('click', e => {
+      const b = e.target.closest('[data-add]'); if (!b) return;
+      change(b.dataset.add, 1); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    });
+    olist.addEventListener('click', e => {
+      const i = e.target.closest('[data-inc]'), d = e.target.closest('[data-dec]');
+      if (i) change(i.dataset.inc, 1); if (d) change(d.dataset.dec, -1);
+    });
+    $('#tray-open').addEventListener('click', () => { $('#o-status').textContent = ''; openDlg(dlg); });
+    $('#order-x').addEventListener('click', () => closeDlg(dlg));
+    $('#o-where').addEventListener('change', () => { $('#o-room-wrap').hidden = $('#o-where').value !== 'My room'; });
+    $('#o-clear').addEventListener('click', () => { [...order.keys()].forEach(k => change(k, -order.get(k))); });
+    $('#order-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#o-name').value.trim(), phone = $('#o-phone').value.trim(), st = $('#o-status');
+      if (name.length < 2 || phone.replace(/\D/g, '').length < 9) { st.className = 'status bad'; st.textContent = 'Please add your name and a phone number.'; return; }
+      const where = $('#o-where').value + ($('#o-where').value === 'My room' && $('#o-room').value.trim() ? ' ' + $('#o-room').value.trim() : '');
+      const lines = ['Hello Rugumayo Hotel, I would like to order:', ...[...order].map(([k, v]) => `• ${v} × ${k}`), `Serve at: ${where}`, `Name: ${name}`, `Phone: ${phone}`];
+      if ($('#o-notes').value.trim()) lines.push(`Notes: ${$('#o-notes').value.trim()}`);
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+      let w = null; try { w = window.open(url, '_blank', 'noopener'); } catch (_) {}
+      st.className = 'status';
+      st.innerHTML = w ? 'WhatsApp opened with your order. Just press send.' : `<a href="${esc(url)}" target="_blank" rel="noopener">Tap here to send your order on WhatsApp</a>, or call 0750 808535.`;
+    });
+    draw(); syncTray(false);
+    if (location.hash === '#drinks') setTimeout(() => menuList.scrollIntoView({ behavior: 'auto' }), 50);
+  }
+
   /* ================= Scroll reveal ================= */
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
   $$('.rv, .rv-img, .rv-left').forEach(el => io.observe(el));

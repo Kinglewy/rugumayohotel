@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu | Rugumayo Hotel</title>
+<meta name="claude:search" content="Menu page of the Rugumayo Hotel website listing meals and drinks by category, with search and a WhatsApp order list. Visitors browse rooms, dining, the events hall and a filterable photo gallery, watch a video tour, and send reservation requests by email or WhatsApp. Clean white layout with rounded photos, brand red buttons, black and gold accents, and smooth scroll animations.">
+<meta name="description" content="Meals and drinks menu at Rugumayo Hotel, Kyenjojo: breakfast, local favourites, continental dishes, grills, desserts, hot drinks, juices, beers, wines and spirits.">
+<meta property="og:title" content="Menu | Rugumayo Hotel">
+<meta property="og:description" content="Meals and drinks menu at Rugumayo Hotel, Kyenjojo: breakfast, local favourites, continental dishes, grills, desserts, hot drinks, juices, beers, wines and spirits.">
+<meta property="og:image" content="images/exterior.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Rugumayo Hotel","slogan":"A touch of class in every stay","telephone":["+256750808535","+256789326631"],"email":"rugumayohotel@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Off Kampala Road","addressLocality":"Kyenjojo","addressCountry":"UG"}}</script>
+</head>
+<body data-page="menu">
+<div class="loader" id="loader" aria-hidden="true"><img src="images/logo-light.png" alt=""></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="index.html" class="brand" aria-label="Rugumayo Hotel home"><img src="images/logo.png" alt="Rugumayo Hotel"></a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="dining-events.html">Dining &amp; Events</a>
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <a href="tel:+256750808535" class="call-link"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>0750 808535</span></a>
+      <a href="contact.html#reserve" class="btn btn-red btn-sm">Book now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="banner">
+  <div class="banner-media">
+    <img src="images/restaurant-2.jpg" alt="Dining area with mahogany tables" data-parallax>
+    <div class="banner-text">
+      <p class="crumbs fade-up" style="--d:.2s"><a href="index.html">Home</a><span>/</span><span>Menu</span></p>
+      <h1 class="split">Meals<br>&amp; drinks</h1>
+      <p class="fade-up" style="--d:.8s">Hearty local favourites, continental classics and cold drinks, served all day in our restaurant and bar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec menu-sec" id="menu">
+  <div class="wrap">
+    <div class="menu-bar rv">
+      <div class="toggle" role="tablist" aria-label="Menu type">
+        <span class="toggle-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-meals" aria-selected="true" data-kind="meals">Meals</button>
+        <button type="button" role="tab" id="tab-drinks" aria-selected="false" data-kind="drinks">Drinks</button>
+      </div>
+      <label class="msearch"><span class="sr">Search the menu</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="msearch" placeholder="Search meals and drinks"></label>
+    </div>
+    <nav class="mcats" id="mcats" aria-label="Menu sections"></nav>
+    <div id="menu-list" aria-live="polite"></div>
+    <p class="fine">Ask our staff for today's specials and prices. Tap <b>+</b> to build an order and send it to the restaurant on WhatsApp.</p>
+  </div>
+</section>
+
+<div class="tray" id="tray" hidden>
+  <button type="button" class="tray-btn" id="tray-open"><span class="tray-count" id="tray-count">0</span><span id="tray-label">View my order</span><span aria-hidden="true">→</span></button>
+</div>
+
+<dialog class="sheet" id="order-dlg" aria-labelledby="order-h">
+  <form id="order-form" method="dialog">
+    <div class="sheet-top"><h2 id="order-h">My order</h2><button type="button" class="x" id="order-x" aria-label="Close">×</button></div>
+    <ul class="olist" id="olist"></ul>
+    <div class="fgrid">
+      <label><span>Your name</span><input id="o-name" autocomplete="name" required></label>
+      <label><span>Phone</span><input id="o-phone" type="tel" autocomplete="tel" required></label>
+      <label class="full"><span>Where should we serve it?</span>
+        <select id="o-where"><option>Restaurant table</option><option>My room</option><option>Takeaway</option></select></label>
+      <label class="full" id="o-room-wrap" hidden><span>Room number</span><input id="o-room"></label>
+      <label class="full"><span>Notes (optional)</span><input id="o-notes" placeholder="No onions, extra sauce, serve at 7pm"></label>
+    </div>
+    <p class="status" id="o-status" role="status"></p>
+    <button class="btn btn-red btn-full" type="submit"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Send order on WhatsApp</button>
+    <button class="btn btn-ghost btn-full" type="button" id="o-clear">Clear order</button>
+  </form>
+</dialog>
+<section class="cta">
+  <div class="wrap cta-in">
+    <h2 class="rv">Ready for a touch of class?</h2>
+    <div class="cta-btns rv" style="--d:.15s">
+      <a class="btn btn-white" href="contact.html#reserve">Book your stay</a>
+      <a class="btn btn-line" href="tel:+256750808535">Call 0750 808535</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="images/logo-light.png" alt="Rugumayo Hotel, a touch of class in every stay" loading="lazy">
+        <p>Modern rooms, a restaurant and bar, and a grand events hall in Kyenjojo Town.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Rooms</a></li><li><a href="dining-events.html">Dining &amp; Events</a></li><li><a href="menu.html">Menu</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Book</h4>
+        <ul>
+          <li><a href="contact.html#reserve">Reserve a room</a></li>
+          <li><a href="contact.html?type=event#reserve">Plan an event</a></li>
+          <li><a href="contact.html?type=table#reserve">Book a table</a></li>
+          <li><a href="menu.html">Meals &amp; drinks menu</a></li>
+          <li><a href="https://wa.me/256750808535" target="_blank" rel="noopener">WhatsApp us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="tel:+256750808535">0750 808535</a> · <a href="tel:+256789326631">0789 326631</a></p>
+        <p><a href="mailto:rugumayohotel@gmail.com">rugumayohotel@gmail.com</a></p>
+        <p>Kyenjojo Town, off Kampala Road, Uganda</p>
+      </div>
+    </div>
+    <div class="copy"><span>© <span class="yr">2026</span> Rugumayo Hotel. All rights reserved.</span><span>A touch of class in every stay</span></div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="25"/><circle class="bar" id="totop-bar" cx="28" cy="28" r="25"/></svg>
+  <svg class="arrow" aria-hidden="true"><use href="#i-up"/></svg>
+</button>
+
+<div class="mbar" aria-label="Quick actions">
+  <a href="tel:+256750808535"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a href="https://wa.me/256750808535" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="contact.html#reserve" class="mbar-book">Book now</a>
+</div>
+
+<dialog class="vdlg" id="vdlg" aria-label="Video tour">
+  <button class="x" id="vdlg-x" aria-label="Close video">×</button>
+  <video id="vdlg-video" controls playsinline preload="none" poster="images/video-poster.jpg"><source src="video/rugumayo-tour.mp4" type="video/mp4"></video>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <button class="x" id="lb-x" aria-label="Close">×</button>
+  <button class="lb-n lb-p" id="lb-p" aria-label="Previous photo">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-n lb-nx" id="lb-n" aria-label="Next photo">›</button>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+<script src="js/main.js"></script>
+</body>
+</html>
