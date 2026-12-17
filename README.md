@@ -57,7 +57,7 @@ Still placeholders that need the hotel's real details:
 
 1. In this repository on GitHub, open **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, then click **Save**.
-3. After a minute or two the site is live at `https://<your-username>.github.io/rugumayo-hotel/`.
+3. After a minute or two the site is live at `https://kinglewy.github.io/rugumayohotel/`.
 
 To use your own domain (for example `rugumayohotel.com`), add it on the same Settings → Pages screen.
 
